@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>little tail — Cross-Border Pet Products</title>
+<meta name="description" content="little tail connects markets and delivers tomorrow. Premium, responsibly sourced pet products, made for the world's best friends — and shipped worldwide." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Jost:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#FBF7EF;
+  --paper-2:#F4ECDD;
+  --kraft:#E7D8BF;
+  --kraft-deep:#C9A876;
+  --ink:#26343F;
+  --ink-soft:#41525E;
+  --terra:#C06C50;
+  --terra-deep:#A8573D;
+  --sage:#7E8C6A;
+  --line:rgba(38,52,63,.14);
+  --line-soft:rgba(38,52,63,.08);
+  --shadow:0 24px 60px -28px rgba(38,52,63,.45);
+  --r:18px;
+  --maxw:1180px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Jost',system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* paper grain */
+body::before{
+  content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1,h2,h3,.disp{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--terra)}
+.mono{font-family:'DM Mono',monospace}
+
+/* ---------- NAV ---------- */
+header{position:sticky;top:0;z-index:1000;background:rgba(251,247,239,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Fraunces',serif;font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+.brand svg{width:30px;height:30px;flex:none}
+.brand .lt{color:var(--terra)}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{font-size:.92rem;color:var(--ink-soft);position:relative;padding:4px 0;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--terra);transition:width .35s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:'Jost';font-weight:500;font-size:.92rem;padding:12px 22px;border-radius:40px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(38,52,63,.6)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.terra{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn.terra:hover{background:var(--terra-deep);border-color:var(--terra-deep)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.burger span{width:24px;height:2px;background:var(--ink);transition:.3s}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:78px 0 96px;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-120px;right:-160px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(192,108,80,.12),transparent 62%);z-index:0}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.6rem);margin:20px 0 22px}
+.hero h1 em{font-style:italic;color:var(--terra);font-weight:500}
+.hero .lead{font-size:1.12rem;color:var(--ink-soft);max-width:33em}
+.hero-cta{display:flex;gap:14px;margin:30px 0 34px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:34px;border-top:1px solid var(--line);padding-top:24px}
+.stat b{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:600;display:block;line-height:1}
+.stat span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.hero-visual{position:relative}
+.hero-frame{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);transform:rotate(.6deg)}
+.hero-frame img{width:100%;height:560px;object-fit:cover}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(38,52,63,.28));}
+.stamp{position:absolute;left:-34px;bottom:34px;width:132px;height:132px;background:var(--paper);border-radius:50%;display:grid;place-items:center;box-shadow:var(--shadow);border:1px solid var(--line);z-index:4;animation:spin 60s linear infinite}
+.stamp svg{width:118px;height:118px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.paw-deboss{position:absolute;top:22px;right:22px;width:56px;height:56px;z-index:4;color:var(--kraft-deep);opacity:.9;filter:drop-shadow(1px 1px 0 rgba(255,255,255,.6)) drop-shadow(-1px -1px 1px rgba(38,52,63,.25))}
+.float-card{position:absolute;right:-22px;top:40px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);z-index:4;display:flex;align-items:center;gap:12px}
+.float-card .dot{width:34px;height:34px;border-radius:50%;background:var(--sage);display:grid;place-items:center;color:#fff;font-size:.9rem}
+.float-card small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.float-card b{font-family:'Fraunces',serif;font-size:1.05rem}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--ink);color:var(--paper);padding:20px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.marquee .track{display:flex;gap:56px;white-space:nowrap;width:max-content;animation:scroll 28s linear infinite}
+.marquee .track span{font-family:'Fraunces',serif;font-size:1.4rem;display:flex;align-items:center;gap:56px;opacity:.92}
+.marquee .track .sep{color:var(--terra);font-size:1rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- SECTION SHELL ---------- */
+section{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:54px}
+.sec-head h2{font-size:clamp(2rem,4vw,3.1rem);margin:14px 0 16px}
+.sec-head p{color:var(--ink-soft);font-size:1.06rem}
+
+/* ---------- CAPABILITIES ---------- */
+.caps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cap{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;transition:transform .4s var(--ease),box-shadow .4s,background .4s;position:relative;overflow:hidden}
+.cap:hover{transform:translateY(-6px);box-shadow:var(--shadow);background:var(--paper)}
+.cap .num{font-family:'DM Mono',monospace;font-size:.78rem;color:var(--terra);letter-spacing:.1em}
+.cap .ic{width:46px;height:46px;margin:18px 0 16px;color:var(--ink)}
+.cap h3{font-size:1.28rem;margin-bottom:10px}
+.cap p{font-size:.94rem;color:var(--ink-soft)}
+
+/* ---------- PRODUCTS ---------- */
+.prod-wrap{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.prod{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.prod:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.prod .ph{position:relative;height:280px;overflow:hidden}
+.prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.prod:hover .ph img{transform:scale(1.06)}
+.tag{position:absolute;top:14px;left:14px;background:rgba(251,247,239,.92);border:1px solid var(--line);border-radius:30px;padding:5px 13px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-family:'DM Mono',monospace}
+.tag.veg{color:var(--sage)}
+.prod .body{padding:20px 22px 24px}
+.prod h3{font-size:1.2rem;margin-bottom:6px}
+.prod .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:.86rem;color:var(--ink-soft)}
+.prod .price{font-family:'Fraunces',serif;font-size:1.15rem;color:var(--ink)}
+
+/* ---------- SOURCE / MAP ---------- */
+.source-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.source-img{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.source-img img{width:100%;height:480px;object-fit:cover}
+.steps{counter-reset:s}
+.step{display:flex;gap:20px;padding:22px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:none}
+.step .no{counter-increment:s;flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--terra);color:var(--terra);display:grid;place-items:center;font-family:'Fraunces',serif;font-size:1.2rem}
+.step .no::before{content:counter(s)}
+.step h3{font-size:1.22rem;margin-bottom:5px}
+.step p{color:var(--ink-soft);font-size:.95rem}
+.map-card{margin-top:54px;background:var(--ink);border-radius:24px;padding:44px;color:var(--paper);position:relative;overflow:hidden}
+.map-card h3{font-size:1.7rem;margin-bottom:6px;color:#fff}
+.map-card .sub{color:rgba(251,247,239,.66);font-size:.96rem;margin-bottom:24px}
+.map-svg{width:100%;height:auto}
+.map-svg .node{fill:var(--terra)}
+.map-svg .node-lbl{fill:rgba(251,247,239,.85);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em}
+.map-svg .arc{fill:none;stroke:var(--kraft-deep);stroke-width:1.4;stroke-dasharray:6 7;opacity:.75;animation:dash 30s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-400}}
+.map-legend{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:26px;font-size:.82rem;color:rgba(251,247,239,.72)}
+.map-legend b{color:#fff;font-family:'DM Mono',monospace}
+
+/* ---------- SUSTAINABILITY ---------- */
+.sus{background:radial-gradient(120% 120% at 100% 0%,var(--paper-2),var(--paper));}
+.sus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:8px}
+.sus-item{border-left:2px solid var(--terra);padding:6px 0 6px 22px}
+.sus-item h3{font-size:1.24rem;margin-bottom:8px}
+.sus-item p{color:var(--ink-soft);font-size:.95rem}
+.sus-item .k{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--terra);display:block;margin-bottom:6px;line-height:1}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center}
+.about-photo{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.about-photo img{width:100%;height:520px;object-fit:cover}
+.quote{font-family:'Fraunces',serif;font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.35;font-style:italic}
+.quote span{color:var(--terra)}
+.byline{margin-top:26px;display:flex;align-items:center;gap:14px}
+.byline .av{width:52px;height:52px;border-radius:50%;background:var(--kraft);display:grid;place-items:center;font-family:'Fraunces',serif;color:var(--ink);font-size:1.2rem}
+.byline b{display:block;font-family:'Jost';font-weight:600}
+.byline small{color:var(--ink-soft);letter-spacing:.06em}
+
+/* ---------- CONTACT ---------- */
+.contact{background:var(--ink);color:var(--paper);border-radius:32px;margin:0 28px;padding:70px 0}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.contact h2{color:#fff;font-size:clamp(2rem,4vw,3rem);margin:14px 0 18px}
+.contact p{color:rgba(251,247,239,.74);max-width:34em}
+.contact .info{margin-top:30px;display:grid;gap:14px}
+.contact .info a,.contact .info div{display:flex;align-items:center;gap:12px;color:rgba(251,247,239,.9);font-size:.98rem}
+.contact .info svg{width:20px;height:20px;color:var(--kraft-deep);flex:none}
+form{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px}
+form label{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(251,247,239,.6);display:block;margin:16px 0 6px}
+form label:first-child{margin-top:0}
+form input,form textarea,form select{width:100%;background:rgba(251,247,239,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:13px 15px;color:#fff;font-family:'Jost';font-size:.96rem;transition:border .3s,background .3s}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--terra);background:rgba(251,247,239,.1)}
+form textarea{resize:vertical;min-height:90px}
+form .btn{width:100%;justify-content:center;margin-top:22px}
+form .fine{font-size:.78rem;color:rgba(251,247,239,.5);margin-top:14px;text-align:center}
+
+/* ---------- FOOTER ---------- */
+footer{padding:70px 0 40px}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding-bottom:44px;border-bottom:1px solid var(--line)}
+.foot-brand p{color:var(--ink-soft);font-size:.94rem;max-width:26em;margin-top:16px}
+.foot-col h4{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:16px}
+.foot-col a{display:block;color:var(--ink-soft);font-size:.94rem;padding:6px 0;transition:color .3s}
+.foot-col a:hover{color:var(--ink)}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;padding-top:28px;font-size:.84rem;color:var(--ink-soft);flex-wrap:wrap;gap:12px}
+.foot-bot .mono{letter-spacing:.08em}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:960px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-frame img{height:420px}
+  .caps,.prods{grid-template-columns:repeat(2,1fr)}
+  .source-grid,.about-grid,.contact .wrap{grid-template-columns:1fr;gap:38px}
+  .sus-grid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .stamp{left:auto;right:22px;bottom:-28px}
+  .float-card{right:10px}
+}
+@media(max-width:560px){
+  .caps,.prods{grid-template-columns:1fr}
+  .hero-stats{flex-wrap:wrap;gap:22px}
+  .foot-top{grid-template-columns:1fr}
+  .contact{margin:0 14px;padding:48px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#C06C50" stroke-width="1.5">
+        <circle cx="15" cy="16" r="10"/>
+        <path d="M5 16h20M15 6c3 3 3 17 0 20M15 6c-3 3-3 17 0 20"/>
+        <path d="M23 9l5-3-1 5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>little<span class="lt">&nbsp;tail</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#what">What we do</a>
+      <a href="#products">Products</a>
+      <a href="#source">Global</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn terra" href="#contact">Request a quote
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- HERO -->
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <span class="eyebrow">Cross-border pet products · Est. 2024</span>
+      <h1>Connecting markets,<br><em>delivering tomorrow</em><br>for every little tail.</h1>
+      <p class="lead">We source, craft and ship responsibly made pet essentials — from single-ingredient freeze-dried treats to woven everyday gear — to partners and pet parents across the globe.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#products">Explore the catalogue</a>
+        <a class="btn ghost" href="#source">How we work</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>18</b><span>Markets served</span></div>
+        <div class="stat"><b>240+</b><span>SKUs shipped</span></div>
+        <div class="stat"><b>99%</b><span>On-time export</span></div>
+      </div>
+    </div>
+    <div class="hero-visual rv">
+      <div class="hero-frame">
+        <img src="https://images.unsplash.com/photo-1718885433034-908d5bca08cf?auto=format&fit=crop&w=1400&q=80" alt="A dog and a cat sitting together on a warm floor" loading="eager" />
+        <svg class="paw-deboss" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+          <ellipse cx="24" cy="31" rx="9" ry="7.5"/>
+          <ellipse cx="12" cy="20" rx="4" ry="5"/><ellipse cx="20" cy="14" rx="4" ry="5.5"/>
+          <ellipse cx="28" cy="14" rx="4" ry="5.5"/><ellipse cx="36" cy="20" rx="4" ry="5"/>
+        </svg>
+      </div>
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+          <circle cx="60" cy="60" r="55" fill="none" stroke="#C06C50" stroke-width="1.2" stroke-dasharray="2 4"/>
+          <circle cx="60" cy="60" r="34" fill="none" stroke="#26343F" stroke-width="1"/>
+          <text fill="#26343F" font-family="DM Mono, monospace" font-size="9.5" letter-spacing="2.4">
+            <textPath href="#circ">EXPLORE · CONNECT · GROW · LITTLE TAIL ·</textPath>
+          </text>
+          <g stroke="#C06C50" stroke-width="1.2" fill="none" transform="translate(60 60)">
+            <circle r="11"/><path d="M-11 0h22M0-11c3 4 3 18 0 22M0-11c-3 4-3 18 0 22"/>
+            <path d="M14 -14l6-3-1 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="float-card">
+        <div class="dot">✓</div>
+        <div><small>Compliance</small><b>FDA · EU ready</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Single-ingredient treats <i class="sep">✦</i> Woven everyday gear <i class="sep">✦</i> Responsible sourcing <i class="sep">✦</i> Worldwide logistics <i class="sep">✦</i> A smaller world through better trade <i class="sep">✦</i></span>
+    <span>Single-ingredient treats <i class="sep">✦</i> Woven everyday gear <i class="sep">✦</i> Responsible sourcing <i class="sep">✦</i> Worldwide logistics <i class="sep">✦</i> A smaller world through better trade <i class="sep">✦</i></span>
+  </div>
+</div>
+
+<!-- WHAT WE DO -->
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">What we do</span>
+      <h2>One partner, from raw material to retail shelf.</h2>
+      <p>little tail is a cross-border product house built for brands, distributors and independent pet shops that care about quality and provenance.</p>
+    </div>
+    <div class="caps">
+      <div class="cap rv"><span class="num">01</span>
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 14l12-6 12 6-12 6-12-6z"/><path d="M8 14v12l12 6 12-6V14" stroke-linejoin="round"/></svg>
+        <h3>Sourcing &amp; OEM</h3><p>Vetted factories, private-label formulation and small-batch runs — from concept to a production-ready product.</p>
+      </div>
+      <div class="cap rv"><span class="num">02</span>
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 6l12 5v9c0 8-6 12-12 14C14 32 8 28 8 20v-9l12-5z" stroke-linejoin="round"/><path d="M15 20l3.5 3.5L26 16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Quality &amp; Compliance</h3><p>Third-party lab testing, FDA / EU pet-food standards and full traceability documentation on every lot.</p>
+      </div>
+      <div class="cap rv"><span class="num">03</span>
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 22l6-10h16l6 10" stroke-linejoin="round"/><rect x="6" y="22" width="28" height="10" rx="1"/><circle cx="13" cy="32" r="2.4"/><circle cx="27" cy="32" r="2.4"/></svg>
+        <h3>Global Logistics</h3><p>Consolidated freight, customs clearance and DDP delivery to 18 markets — with live shipment tracking.</p>
+      </div>
+      <div class="cap rv"><span class="num">04</span>
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 34s-13-8-13-17a7 7 0 0113-3 7 7 0 0113 3c0 9-13 17-13 17z" stroke-linejoin="round"/></svg>
+        <h3>Brand &amp; Go-to-market</h3><p>Packaging, photography and DTC listings that turn a good product into a brand pet parents remember.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="prod-wrap">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">The catalogue</span>
+      <h2>Products the whole household can trust.</h2>
+      <p>A focused line of treats, gear and wellness — each made with fewer, better ingredients and built to travel well.</p>
+    </div>
+    <div class="prods">
+      <article class="prod rv">
+        <div class="ph"><span class="tag veg">Single ingredient</span><img src="https://images.unsplash.com/photo-1761486691834-cd4925ad60b3?auto=format&fit=crop&w=900&q=80" alt="Bag of natural bone-shaped dog treats" loading="lazy"></div>
+        <div class="body"><h3>Freeze-Dried Chicken Bites</h3><p style="color:var(--ink-soft);font-size:.92rem">One ingredient, human-grade. Air-freight freshness, no preservatives.</p>
+          <div class="meta"><span>Dogs &amp; cats · 99g</span><span class="price">from $6.40</span></div></div>
+      </article>
+      <article class="prod rv">
+        <div class="ph"><span class="tag veg">Wild-caught</span><img src="https://images.unsplash.com/photo-1620154562010-bbee2fa05f71?auto=format&fit=crop&w=900&q=80" alt="Cat beside a ceramic food bowl" loading="lazy"></div>
+        <div class="body"><h3>Salmon Topper Fillets</h3><p style="color:var(--ink-soft);font-size:.92rem">Omega-rich wild salmon, gently dried for finicky felines.</p>
+          <div class="meta"><span>Cats · 50g</span><span class="price">from $7.10</span></div></div>
+      </article>
+      <article class="prod rv">
+        <div class="ph"><span class="tag">Woven</span><img src="https://images.unsplash.com/photo-1708062270853-ee7c66b69f07?auto=format&fit=crop&w=900&q=80" alt="Woven cotton dog leash on wood" loading="lazy"></div>
+        <div class="body"><h3>Heritage Harness &amp; Lead</h3><p style="color:var(--ink-soft);font-size:.92rem">Organic cotton webbing, antique-brass hardware, adjustable fit.</p>
+          <div class="meta"><span>4 sizes</span><span class="price">from $18.00</span></div></div>
+      </article>
+      <article class="prod rv">
+        <div class="ph"><span class="tag veg">Gentle</span><img src="https://images.unsplash.com/photo-1619634258874-8bc79944e1b3?auto=format&fit=crop&w=900&q=80" alt="Cat resting on a clean light surface" loading="lazy"></div>
+        <div class="body"><h3>Wellness &amp; Grooming Set</h3><p style="color:var(--ink-soft);font-size:.92rem">Soothing, plant-based care in refillable kraft packaging.</p>
+          <div class="meta"><span>Dogs &amp; cats</span><span class="price">from $14.50</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCE / GLOBAL -->
+<section id="source">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">From source to shelf</span>
+      <h2>A smaller world, through better trade.</h2>
+      <p>Every product follows the same careful route — so quality and paperwork arrive together, on time.</p>
+    </div>
+    <div class="source-grid">
+      <div class="source-img rv">
+        <img src="https://images.unsplash.com/photo-1780401732419-da1fe23f4693?auto=format&fit=crop&w=1100&q=80" alt="A dog resting in warm sunlight" loading="lazy">
+      </div>
+      <div class="steps rv">
+        <div class="step"><span class="no"></span><div><h3>Select</h3><p>We audit farms and mills, then lock single-ingredient specs with named suppliers.</p></div></div>
+        <div class="step"><span class="no"></span><div><h3>Craft</h3><p>Small-batch freeze-drying and weaving, with in-line QC at every station.</p></div></div>
+        <div class="step"><span class="no"></span><div><h3>Verify</h3><p>Independent lab tests, batch COAs and destination-market compliance files.</p></div></div>
+        <div class="step"><span class="no"></span><div><h3>Deliver</h3><p>Consolidated freight and DDP customs straight to your door or 3PL.</p></div></div>
+      </div>
+    </div>
+
+    <div class="map-card rv">
+      <h3>Where little tail ships</h3>
+      <p class="sub">Origin hubs in Asia, distribution across North America, Europe &amp; Oceania.</p>
+      <svg class="map-svg" viewBox="0 0 900 360" role="img" aria-label="Stylised world map with export routes">
+        <g fill="rgba(251,247,239,.07)">
+          <path d="M120 90q60-30 120-10t90 60-40 90-120 30-110-70q-20-70 60-120z"/>
+          <path d="M420 70q70-24 140 4t70 90-50 96-140 18-90-80q-10-100 70-128z"/>
+          <path d="M640 210q50-16 90 12t20 78-90 40-70-50q-10-60 50-80z"/>
+        </g>
+        <path class="arc" d="M560 150 C 470 60, 300 60, 200 150"/>
+        <path class="arc" d="M560 150 C 600 120, 660 150, 690 250"/>
+        <path class="arc" d="M200 150 C 320 210, 470 210, 560 150"/>
+        <g class="node">
+          <circle cx="560" cy="150" r="6"/><circle cx="200" cy="150" r="5"/><circle cx="690" cy="250" r="5"/><circle cx="300" cy="110" r="4"/>
+        </g>
+        <g class="node-lbl">
+          <text x="572" y="146">ASIA · ORIGIN</text>
+          <text x="150" y="140">N. AMERICA</text>
+          <text x="640" y="278">OCEANIA</text>
+          <text x="262" y="100">EUROPE</text>
+        </g>
+      </svg>
+      <div class="map-legend">
+        <span><b>18</b> markets</span><span><b>6</b> origin hubs</span><span><b>DDP</b> customs handled</span><span><b>7–14d</b> avg transit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section class="sus">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Made to last, kind by design</span>
+      <h2>Better for pets, lighter on the planet.</h2>
+    </div>
+    <div class="sus-grid">
+      <div class="sus-item rv"><span class="k">100%</span><h3>Recyclable kraft</h3><p>Plastic-free, home-compostable pouches and refill-first packaging across the line.</p></div>
+      <div class="sus-item rv"><span class="k">0</span><h3>Artificial additives</h3><p>No fillers, colours or preservatives — just the ingredient on the front of the bag.</p></div>
+      <div class="sus-item rv"><span class="k">12</span><h3>Audited suppliers</h3><p>Long-term partners scored on welfare, wages and environmental practice each year.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo rv">
+      <img src="https://images.unsplash.com/photo-1795036636912-a97cf4b5c043?auto=format&fit=crop&w=900&q=80" alt="A golden retriever wearing a collar, resting on a sofa" loading="lazy">
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Our story</span>
+      <h2 style="font-size:clamp(1.9rem,3.4vw,2.7rem);margin:14px 0 22px">Started by pet people, built for the world.</h2>
+      <p class="quote">“We started little tail because the best pet products shouldn’t stop at a border. <span>Better trade makes the world feel a little smaller</span> — and the tail a little happier.”</p>
+      <div class="byline">
+        <div class="av">A</div>
+        <div><b>Alexander Wong</b><small>Founder &amp; CEO · Li Wei</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" class="contact">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" style="color:var(--kraft-deep)">Let’s build together</span>
+      <h2>Bring your next product to market.</h2>
+      <p>Tell us what you’re sourcing or launching. We’ll come back with specs, samples and a landed-cost estimate — usually within two business days.</p>
+      <div class="info">
+        <a href="mailto:hello@littletail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@littletail.com</a>
+        <a href="tel:+14155550189"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z" stroke-linejoin="round"/></svg>+1 415 555 0189</a>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>San Francisco · Shenzhen · Rotterdam</div>
+      </div>
+    </div>
+    <form class="rv" onsubmit="return sendQuote(event)">
+      <label>Company</label>
+      <input type="text" name="company" placeholder="Your brand or store" required>
+      <label>Work email</label>
+      <input type="email" name="email" placeholder="you@company.com" required>
+      <label>Interested in</label>
+      <select name="interest">
+        <option>Freeze-dried treats</option>
+        <option>Harnesses &amp; leads</option>
+        <option>Wellness &amp; grooming</option>
+        <option>Private label / OEM</option>
+      </select>
+      <label>Message</label>
+      <textarea name="message" placeholder="Quantities, target market, timeline…"></textarea>
+      <button class="btn terra" type="submit">Send request
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="fine" id="formNote">We reply within 2 business days. No spam, ever.</p>
+    </form>
+  </div>
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 32 32" fill="none" stroke="#C06C50" stroke-width="1.5"><circle cx="15" cy="16" r="10"/><path d="M5 16h20M15 6c3 3 3 17 0 20M15 6c-3 3-3 17 0 20"/><path d="M23 9l5-3-1 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>little<span class="lt">&nbsp;tail</span></span>
+        </a>
+        <p>Cross-border pet products, responsibly made and delivered worldwide. Explore. Connect. Grow.</p>
+      </div>
+      <div class="foot-col"><h4>Company</h4><a href="#about">About</a><a href="#source">Global reach</a><a href="#what">Services</a><a href="#contact">Contact</a></div>
+      <div class="foot-col"><h4>Products</h4><a href="#products">Treats</a><a href="#products">Harness &amp; lead</a><a href="#products">Wellness</a><a href="#products">Private label</a></div>
+      <div class="foot-col"><h4>Connect</h4><a href="#contact">Request a quote</a><a href="mailto:hello@littletail.com">Email us</a><a href="#contact">Become a stockist</a><a href="#top">Back to top ↑</a></div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2024–2026 little tail · Cross-Border Pet Products</span>
+      <span class="mono">CONNECTING MARKETS, DELIVERING TOMORROW</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// scroll reveal
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.14});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el);});
+// mobile burger -> scroll to contact (simple)
+document.querySelector('.burger')?.addEventListener('click',()=>{document.getElementById('contact').scrollIntoView({behavior:'smooth'});});
+// form: no backend, open mail draft
+function sendQuote(e){
+  e.preventDefault();
+  const f=e.target;
+  const d=Object.fromEntries(new FormData(f).entries());
+  const body=`Company: ${d.company}\nEmail: ${d.email}\nInterest: ${d.interest}\n\n${d.message||''}`;
+  window.location.href=`mailto:hello@littletail.com?subject=${encodeURIComponent('Quote request — '+d.company)}&body=${encodeURIComponent(body)}`;
+  document.getElementById('formNote').textContent='Opening your email app… we’ll reply within 2 business days.';
+  return false;
+}
+</script>
+</body>
+</html>

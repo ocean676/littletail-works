@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>嵌入示例 · little tail 可调双扣胸背带 3D</title>
+<style>
+  :root{--paper:#f7f6f3;--ink:#121b2b;--muted:#8a90a0;--copper:#b4733f;--line:rgba(18,27,43,.14)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.7}
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 28px 80px}
+  .brand{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:24px;font-weight:600;letter-spacing:.03em;margin:14px 0 0}
+  .rule{width:46px;height:1px;background:var(--copper);margin:18px 0}
+  p.lead{font-size:13px;color:#6d7484;margin:0 0 28px}
+
+  /* ↓↓↓ 这一整块就是可以搬到你网站上的部分 ↓↓↓ */
+  .harness-viewer{
+    position:relative;background:#f4f2ee;border:1px solid var(--line);
+    border-radius:2px;overflow:hidden;
+  }
+  .harness-viewer model-viewer{
+    display:block;width:100%;height:min(62vh,520px);background:#f4f2ee;
+    --poster-color:#f4f2ee;
+  }
+  .harness-viewer .hint{
+    position:absolute;left:16px;bottom:14px;font-size:11px;letter-spacing:.1em;
+    color:var(--muted);pointer-events:none;
+  }
+  .harness-viewer .cap{
+    position:absolute;top:16px;left:16px;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);pointer-events:none;
+  }
+  /* ↑↑↑ 搬走范围到此为止 ↑↑↑ */
+
+  h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    margin:44px 0 12px;font-weight:500}
+  pre{background:#fff;border:1px solid var(--line);border-radius:2px;padding:16px 18px;
+    overflow:auto;font-size:12px;line-height:1.75;color:#26303f;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  ol{padding-left:20px;font-size:13px;color:#3d4657}
+  li{margin:6px 0}
+  .note{border-left:1px solid var(--copper);padding-left:14px;font-size:12.5px;color:#6d7484;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">little tail</div>
+  <h1>可调双扣胸背带 · 网页内嵌示例</h1>
+  <div class="rule"></div>
+  <p class="lead">下面是可直接放到官网商品页的一段组件，不跳转、不弹窗，用户可以在页面里拖动旋转。</p>
+
+  <div class="harness-viewer">
+    <div class="cap">Harness 01</div>
+    <model-viewer
+      src="./models/harness-01.glb"
+      alt="little tail 可调双扣胸背带 3D 模型"
+      camera-controls
+      auto-rotate
+      auto-rotate-delay="1200"
+      rotation-per-second="18deg"
+      shadow-intensity="0.85"
+      shadow-softness="0.9"
+      exposure="1.05"
+      environment-image="neutral"
+      camera-orbit="35deg 72deg 105%"
+      min-camera-orbit="auto auto 45%"
+      max-camera-orbit="auto auto 190%"
+      touch-action="pan-y"
+      interaction-prompt="none">
+    </model-viewer>
+    <div class="hint">拖动旋转 · 滚轮缩放 · 手机可双指缩放</div>
+  </div>
+
+  <h2>粘到你们网站上的代码</h2>
+  <pre><code>&lt;script type="module"
+  src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"&gt;&lt;/script&gt;
+
+&lt;model-viewer
+  src="/models/harness-01.glb"
+  alt="little tail 可调双扣胸背带"
+  camera-controls auto-rotate shadow-intensity="0.85"
+  environment-image="neutral" interaction-prompt="none"
+  style="width:100%;height:520px;background:#f4f2ee"&gt;
+&lt;/model-viewer&gt;</code></pre>
+
+  <h2>接入三步</h2>
+  <ol>
+    <li>把 <code>harness-01.glb</code>（2.99 MB）上传到网站目录，例如 <code>/models/harness-01.glb</code>；上面示例用的是相对路径，放哪改哪。</li>
+    <li>在商品页模板里贴上面的两段标签，位置就是你想让 3D 出现的地方（替换掉原来那张静态主图即可）。</li>
+    <li>手机端建议给 <code>model-viewer</code> 加 <code>ar</code> 和 <code>ar-modes="webxr scene-viewer"</code>，用户可以把背带 1:1 投影到现实里看尺寸——模型已按真实尺寸导出（约 20.6 × 23.2 × 28.1 cm）。</li>
+  </ol>
+
+  <div class="note">
+    注意：<code>model-viewer</code> 走 HTTPS 才支持手机 AR；本地双击打开（file://）看不到 AR 按钮，属正常。<br>
+    这个 glb 的贴图已内嵌（3 张 PNG），单个文件即可分发，不依赖其他资源。
+  </div>
+</div>
+
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</body>
+</html>

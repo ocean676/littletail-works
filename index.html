@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>little tail · 作品集 Works</title>
+<style>
+  :root{
+    --paper:#f7f6f3; --paper2:#efeee9; --ink:#121b2b; --muted:#8a90a0;
+    --copper:#b4733f; --line:rgba(18,27,43,.14);
+    --sans:"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    line-height:1.7; -webkit-font-smoothing:antialiased; letter-spacing:.01em;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px}
+
+  /* top bar */
+  header{border-bottom:1px solid var(--line)}
+  .bar{display:flex; justify-content:space-between; align-items:center; height:64px}
+  .mark{font-size:13px; font-weight:600; letter-spacing:.34em; text-transform:uppercase}
+  .mark b{color:var(--copper)}
+  .bar .meta{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+
+  /* hero */
+  .hero{padding:88px 0 40px}
+  .kick{font-size:11px; letter-spacing:.36em; text-transform:uppercase; color:var(--muted)}
+  h1{font-size:clamp(30px,5.4vw,56px); font-weight:600; letter-spacing:.005em; line-height:1.12; margin:20px 0 0}
+  .rule{width:56px; height:2px; background:var(--copper); margin:30px 0 26px}
+  .lead{font-size:15px; color:#5b6472; max-width:52ch; margin:0}
+
+  /* works */
+  section{padding:34px 0 20px}
+  .sec-h{display:flex; align-items:baseline; gap:14px; margin-bottom:22px}
+  .sec-h .n{font-family:var(--mono); font-size:12px; color:var(--copper)}
+  .sec-h .t{font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+  .sec-h .ln{flex:1; height:1px; background:var(--line)}
+
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px}
+  .card{
+    border:1px solid var(--line); background:var(--paper); border-radius:2px;
+    padding:28px 26px 24px; display:flex; flex-direction:column; min-height:236px;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .card:hover{border-color:var(--copper); transform:translateY(-2px)}
+  .card .idx{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  .card h3{font-size:19px; font-weight:600; margin:12px 0 2px; letter-spacing:.01em}
+  .card .en{font-size:12px; color:var(--muted); letter-spacing:.04em; margin:0 0 14px}
+  .card p{font-size:13.5px; color:#4b5563; margin:0 0 18px; flex:1}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:18px}
+  .chip{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#6b7280;
+    border:1px solid var(--line); border-radius:999px; padding:3px 10px}
+  .links{display:flex; flex-wrap:wrap; gap:16px; border-top:1px solid var(--line); padding-top:16px}
+  .links a{font-size:12.5px; color:var(--ink); text-decoration:none; border-bottom:1px solid transparent; padding-bottom:2px}
+  .links a:hover{color:var(--copper); border-bottom-color:var(--copper)}
+  .links a .ar{color:var(--copper)}
+
+  /* placeholder template card */
+  .card.ph{border-style:dashed; background:var(--paper2); min-height:236px;
+    align-items:flex-start; justify-content:center; color:var(--muted)}
+  .card.ph .hint{font-size:12.5px; line-height:1.8; max-width:38ch}
+  .card.ph code{font-family:var(--mono); font-size:11.5px; background:#fff; border:1px solid var(--line);
+    padding:1px 6px; border-radius:3px; color:#4b5563}
+
+  footer{border-top:1px solid var(--line); margin-top:54px; padding:34px 0 70px}
+  footer .note{font-size:12.5px; color:var(--muted); max-width:70ch}
+  footer .note b{color:#5b6472; font-weight:600}
+  footer code{font-family:var(--mono); font-size:11.5px; color:#5b6472}
+
+  @media (max-width:720px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding:56px 0 26px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="mark">little&nbsp;<b>tail</b></div>
+    <div class="meta">Works · 作品集</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">Selected Works</div>
+    <h1>交互作品与研究报告</h1>
+    <div class="rule"></div>
+    <p class="lead">可交互的 3D 结构、选品与市场分析。以下项目均可在本页直接查看，无需跳转外部站点。</p>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="n">01</span><span class="t">Interactive &amp; 3D</span><span class="ln"></span></div>
+    <div class="grid">
+
+      <!-- 作品卡：背带 3D -->
+      <article class="card">
+        <div class="idx">3D / INTERACTIVE</div>
+        <h3>可调双扣胸背带 · 3D 结构</h3>
+        <p class="en">Mobility Harness — programmatic 3D model</p>
+        <p>纯代码建模、无图片素材。含 11 个部件、6 大结构（肩前提手 / 胸部主带 / 腹带避让 / Y 型后腿环 / 加宽背衬 / 可拆洗防水内衬），支持分解结构、线框、正交视图与部件标注。</p>
+        <div class="chips">
+          <span class="chip">three.js</span>
+          <span class="chip">可交互</span>
+          <span class="chip">GLB 可下载</span>
+          <span class="chip">可嵌入官网</span>
+        </div>
+        <div class="links">
+          <a href="harness-3d/index.html">打开 3D 模型 <span class="ar">→</span></a>
+          <a href="harness-3d/embed-demo.html">内嵌示例 <span class="ar">→</span></a>
+          <a href="harness-3d/models/harness-01.glb" download>下载 GLB</a>
+        </div>
+      </article>
+
+      <!-- 作品卡：桌宠 -->
+      <article class="card">
+        <div class="idx">BRAND / INTERACTIVE</div>
+        <h3>little tail 桌宠 · 品牌互动</h3>
+        <p class="en">Mascot desktop pet — embeddable web widget</p>
+        <p>网页版吉祥物桌宠：柯基形象会走动、待机、点击反馈。演示是一个仿官网页面，宠物在页内游走。另附可嵌入的开发者组件包（<code>.js</code> + 素材 + 接入说明）。</p>
+        <div class="chips">
+          <span class="chip">JS 组件</span>
+          <span class="chip">状态动画</span>
+          <span class="chip">可嵌入官网</span>
+        </div>
+        <div class="links">
+          <a href="desktop-pet/index.html">打开桌宠演示 <span class="ar">→</span></a>
+          <a href="desktop-pet/littletail-pet-widget.zip" download>下载组件包 .zip</a>
+        </div>
+      </article>
+
+      <!-- ↓↓↓ 复制这张卡片来添加新作品；把 .ph 卡片删掉或改内容即可 ↓↓↓ -->
+      <article class="card ph">
+        <div class="idx">＋ 待添加</div>
+        <p class="hint" style="margin-top:14px">
+          把你的其他作品文件夹放进 <code>showcase/</code> 下，<br>
+          复制上面这张 <code>&lt;article class="card"&gt;</code>、<br>
+          改标题与 <code>href="你的文件夹/index.html"</code> 即可。
+        </p>
+      </article>
+      <!-- ↑↑↑ 添加新作品的位置 ↑↑↑ -->
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="n">02</span><span class="t">Website &amp; Brand</span><span class="ln"></span></div>
+    <div class="grid">
+
+      <!-- 作品卡：little tail 官网 -->
+      <article class="card">
+        <div class="idx">WEBSITE / BRAND</div>
+        <h3>little tail 官网 · 品牌站</h3>
+        <p class="en">Official website — brand storefront</p>
+        <p>品牌官网首页：品牌叙事 + 产品陈列，编辑式排版、暖白底、真实图库配图（Unsplash）。整页自包含，可单独部署或嵌入子路径。</p>
+        <div class="chips">
+          <span class="chip">响应式</span>
+          <span class="chip">Unsplash 真实图</span>
+          <span class="chip">Google Fonts</span>
+        </div>
+        <div class="links">
+          <a href="website/index.html">打开官网 <span class="ar">→</span></a>
+          <a href="https://8apdpaag.qwenwork.host/" target="_blank" rel="noopener">查看线上版 <span class="ar">↗</span></a>
+        </div>
+      </article>
+
+      <!-- 作品卡：名片设计 -->
+      <article class="card">
+        <div class="idx">BRAND / IDENTITY</div>
+        <h3>名片设计 · 宠物元素</h3>
+        <p class="en">Business card — Swiss identity concept</p>
+        <p>little tail 名片视觉方向：暖白棉纸底、深藏青文字、单条铜色点缀，瑞士网格排版，宠物只以细线剪影与击凸爪印暗纹出现。<br><b>注：为 AI 渲染概念示意，非印刷定稿。</b></p>
+        <div class="chips">
+          <span class="chip">瑞士风格</span>
+          <span class="chip">暖白+藏青+铜</span>
+          <span class="chip">概念示意</span>
+        </div>
+        <div class="links">
+          <a href="brand-cards/index.html">查看名片设计 <span class="ar">→</span></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="n">03</span><span class="t">Research Reports</span><span class="ln"></span></div>
+    <div class="grid">
+      <!-- 预留：研究报告类作品放这里，同样复制上面的 .card 结构 -->
+      <article class="card ph">
+        <div class="idx">＋ 待添加</div>
+        <p class="hint" style="margin-top:14px">
+          例：选品报告、市场分析等 HTML。<br>
+          单文件的报告也可直接放到 <code>showcase/</code> 根目录，<br>
+          再把 <code>href</code> 指向该 <code>.html</code>。
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p class="note">
+      <b>怎么加作品：</b>把成品文件夹整个放进 <code>showcase/</code>，每个作品一个子文件夹、内部用相对路径（这样搬动不会断链），再在对应区块复制一张卡片、改标题与链接。<br>
+      <b>部署到 GitHub Pages：</b>见同目录 <code>README.md</code>，三步即可上线。
+    </p>
+  </footer>
+</div>
+</body>
+</html>

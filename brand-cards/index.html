@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>little tail · 名片设计概念 / Brand Card</title>
+<style>
+  :root{
+    --paper:#f7f6f3; --paper2:#efeee9; --ink:#121b2b; --muted:#8a90a0;
+    --copper:#b4733f; --line:rgba(18,27,43,.14);
+    --sans:"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    line-height:1.7;-webkit-font-smoothing:antialiased;letter-spacing:.01em}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+  header{border-bottom:1px solid var(--line)}
+  .bar{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .mark{font-size:13px;font-weight:600;letter-spacing:.34em;text-transform:uppercase}
+  .mark b{color:var(--copper)}
+  .bar a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+  .bar a:hover{color:var(--copper)}
+  .hero{padding:64px 0 30px}
+  .kick{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:clamp(26px,4.6vw,44px);font-weight:600;letter-spacing:.005em;line-height:1.14;margin:18px 0 0}
+  .rule{width:56px;height:2px;background:var(--copper);margin:26px 0 22px}
+  .lead{font-size:15px;color:#5b6472;max-width:56ch;margin:0}
+
+  .figure{margin:36px 0 0;border:1px solid var(--line);background:var(--paper2);border-radius:2px;padding:22px}
+  .figure img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+  .cap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;margin-top:16px}
+  .cap .t{font-size:12.5px;color:#4b5563}
+  .cap .badge{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);
+    border:1px solid var(--copper);border-radius:999px;padding:2px 10px}
+
+  section{padding:40px 0 8px}
+  .sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-h .n{font-family:var(--mono);font-size:12px;color:var(--copper)}
+  .sec-h .t{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .sec-h .ln{flex:1;height:1px;background:var(--line)}
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .spec{background:var(--paper);padding:18px 18px 16px}
+  .spec .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .spec .v{font-size:14px;color:#2a3444;margin-top:8px}
+  .spec .v b{font-weight:600}
+
+  .note{border-left:2px solid var(--copper);padding:4px 0 4px 16px;margin-top:34px;font-size:12.5px;color:#6d7484;line-height:1.85}
+  .note b{color:#4b5563}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding:30px 0 70px}
+  footer .note{border:none;padding:0;margin:0}
+  @media (max-width:720px){ .specs{grid-template-columns:1fr} .hero{padding:44px 0 22px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="mark">little&nbsp;<b>tail</b></div>
+    <a href="../index.html">← 返回作品集</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">Brand Identity · Business Card</div>
+    <h1>名片设计 · 宠物元素加强版</h1>
+    <div class="rule"></div>
+    <p class="lead">暖白棉纸底、深藏青文字、单条铜色点缀。瑞士网格排版，宠物只以极简细线剪影与击凸爪印暗纹出现。</p>
+  </div>
+
+  <figure class="figure">
+    <img src="img/card-pet-concept.png" alt="little tail 名片 · 宠物元素设计概念示意">
+    <div class="cap">
+      <span class="badge">设计概念示意</span>
+      <span class="t">AI 渲染的样机（mockup）效果图，用于表达视觉方向，<b>非最终印刷定稿</b>；画面右下角原有水印已去除。</span>
+    </div>
+  </figure>
+
+  <section>
+    <div class="sec-h"><span class="n">01</span><span class="t">Design Specs</span><span class="ln"></span></div>
+    <div class="specs">
+      <div class="spec"><div class="k">Palette 配色</div><div class="v"><b>暖白</b> 纸底 · <b>深藏青</b> 文字 · <b>铜</b> 点缀</div></div>
+      <div class="spec"><div class="k">Layout 版式</div><div class="v">瑞士国际风格 · 左右分栏 · 大留白</div></div>
+      <div class="spec"><div class="k">Material 工艺</div><div class="v">棉纸压纹 · <b>击凸爪印</b>暗纹（示意）</div></div>
+      <div class="spec"><div class="k">Pet Motif 元素</div><div class="v">极简细线猫狗剪影 · 无卡通填充</div></div>
+      <div class="spec"><div class="k">Ratio 比例</div><div class="v">标准横版 85 × 55 mm 视觉</div></div>
+      <div class="spec"><div class="k">Status 状态</div><div class="v"><b>概念方向</b> · 待矢量/印刷稿落地</div></div>
+    </div>
+  </section>
+
+  <p class="note">
+    <b>诚实标注：</b>本图由 AI 生成的样机渲染，仅作设计方向示意。图中名片文字、地图航线与道具为效果呈现，不代表可交付的印刷文件；正式印刷需另出矢量源文件（AI/PDF）与出血、专色、击凸刀版。按品牌规范，对外正式物料不使用 AI 生成图。<br>
+    <b>同系列还有其它配色/暗纹变体</b>（暖白、藏青、纯暗纹等）在本地保留，如需一并上线可再加。
+  </p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="note">little tail · Works Showcase</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>little tail — Adjustable Dual-Buckle Dog Harness</title>
+<style>
+  :root{
+    --navy:#1b2a4a; --copper:#b0793f; --warmwhite:#faf7f2; --ink:#22304d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Segoe UI","PingFang SC",sans-serif;background:var(--warmwhite);color:var(--ink);overflow-x:hidden}
+  header{display:flex;align-items:center;justify-content:space-between;padding:28px 6vw;border-bottom:1px solid #e7e1d8}
+  .logo{font-size:22px;font-weight:700;letter-spacing:.12em;color:var(--navy)}
+  .logo span{color:var(--copper)}
+  nav a{margin-left:28px;color:var(--ink);text-decoration:none;font-size:14px}
+  nav a:hover{color:var(--copper)}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 6vw 90px}
+  .hero h1{font-size:44px;line-height:1.2;color:var(--navy);font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--copper)}
+  .hero p{margin-top:18px;font-size:16px;line-height:1.8;color:#5a6478;max-width:520px}
+  .hero ul{margin-top:26px;list-style:none}
+  .hero li{padding:8px 0;font-size:15px}
+  .hero li b{color:var(--navy)}
+  .hero .cta{margin-top:34px;display:inline-block;background:var(--navy);color:#fff;padding:14px 34px;border-radius:999px;text-decoration:none;font-size:15px;letter-spacing:.05em}
+  .hero-img{position:relative;text-align:center}
+  .hero-img img{width:min(420px,80%);filter:drop-shadow(0 24px 40px rgba(27,42,74,.18))}
+  .spec{background:#fff;border-top:1px solid #eee6da;padding:60px 6vw}
+  .spec h2{color:var(--navy);font-size:24px;margin-bottom:26px}
+  .spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .spec-card{border:1px solid #eee6da;border-radius:14px;padding:22px}
+  .spec-card h3{font-size:16px;color:var(--navy);margin-bottom:8px}
+  .spec-card p{font-size:14px;line-height:1.7;color:#5a6478}
+  .hint{position:fixed;left:24px;bottom:20px;z-index:900;font-size:13px;color:#8b8478;background:#fff;border:1px solid #eee6da;border-radius:999px;padding:8px 16px}
+
+  /* ------- the web pet ------- */
+  #pet-root{position:fixed;inset:0;pointer-events:none;z-index:1000}
+  #pet{
+    position:absolute;width:150px;height:150px;
+    pointer-events:auto;cursor:pointer;user-select:none;
+    will-change:transform;
+  }
+  #pet img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(27,42,74,.22));display:block}
+  #pet.flip img{transform:scaleX(-1)}
+  /* 2 帧步态循环：交替换图 + 与迈步同步的上下起伏 */
+  #pet .bobA{animation:bobA .3s steps(1,end) infinite}
+  #pet .bobB{animation:bobB .3s steps(1,end) infinite}
+  @keyframes bobA{0%,49.9%{transform:translateY(0) scaleX(1)}50%,100%{transform:translateY(-5px) scaleX(1)}}
+  @keyframes bobB{0%,49.9%{transform:translateY(-5px) scaleX(-1)}50%,100%{transform:translateY(0) scaleX(-1)}}
+  /* 待机呼吸 */
+  #pet.idle img{animation:breath 2.6s ease-in-out infinite}
+  @keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+  #pet.idle.flip img{animation:breathF 2.6s ease-in-out infinite}
+  @keyframes breathF{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) scale(1.02)}}
+  /* 挺胸展示 */
+  #pet.showcase img{animation:proud .9s ease-in-out infinite alternate}
+  @keyframes proud{from{transform:scale(1)}to{transform:scale(1.05)}}
+  #bubble{
+    position:absolute;max-width:230px;background:var(--navy);color:#fff;
+    font-size:13px;line-height:1.6;padding:10px 14px;border-radius:12px;
+    opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;
+    pointer-events:none;box-shadow:0 8px 22px rgba(27,42,74,.3);
+  }
+  #bubble.show{opacity:1;transform:translateY(0)}
+  #bubble .tag{color:#e3b06e;font-weight:700;display:block;font-size:11px;letter-spacing:.08em;margin-bottom:2px}
+  #sparkle{
+    position:absolute;width:12px;height:12px;pointer-events:none;color:var(--copper);
+    font-size:16px;opacity:0;
+  }
+  #sparkle.show{animation:spk 1s ease-out}
+  @keyframes spk{0%{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px) scale(1.2)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">little <span>tail</span></div>
+  <nav><a href="#">Harness</a><a href="#">Sizing</a><a href="#">Materials</a><a href="#">Our Story</a></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>The Adjustable<br><em>Dual-Buckle</em> Harness</h1>
+    <p>Two quick-release buckles on the chest. Four adjustment points. On and off in seconds — no lifting paws, no squeezing heads.</p>
+    <ul>
+      <li><b>Dual quick-release buckles</b> — clip open flat, no fur pinch</li>
+      <li><b>4-point adjustable fit</b> — grows with your dog</li>
+      <li><b>Padded breathable chest panel</b> — even pressure, no throat strain</li>
+    </ul>
+    <a class="cta" href="#">Shop the Harness</a>
+  </div>
+  <div class="hero-img"><img src="img/corgi-showcase-t.png" alt="Corgi wearing little tail dual-buckle harness"></div>
+</section>
+
+<section class="spec">
+  <h2>Why dual-buckle?</h2>
+  <div class="spec-grid">
+    <div class="spec-card"><h3>Clip, don't squeeze</h3><p>Two chest buckles snap open completely flat, so the harness wraps around without going over the head.</p></div>
+    <div class="spec-card"><h3>Tune the fit</h3><p>Copper sliders at four points adjust neck and chest independently for a snug, even fit.</p></div>
+    <div class="spec-card"><h3>Everyday comfort</h3><p>Padded chest panel distributes leash pressure across the chest — never the throat.</p></div>
+  </div>
+</section>
+
+<div class="hint">🐾 桌宠 demo：它在右下角活动 · 停下时展示背带 · 点它有惊喜</div>
+
+<!-- pet -->
+<div id="pet-root">
+  <div id="bubble"><span class="tag" id="bubble-tag"></span><span id="bubble-text"></span></div>
+  <div id="sparkle">✦</div>
+  <div id="pet"><img id="pet-img" src="img/corgi-idle-t.png" alt="little tail mascot"></div>
+</div>
+
+<script>
+/* ---- 资源 ---- */
+const IMG = {
+  idle:     'img/corgi-idle-t.png',
+  walkA:    'img/corgi-walk-t.png',     // 迈步相位 1
+  walkB:    'img/corgi-walk-b-t.png',   // 迈步相位 2（对侧腿）
+  showcase: 'img/corgi-showcase-t.png',
+  click:    'img/corgi-click-t.png',
+};
+Object.values(IMG).forEach(u=>{ const i=new Image(); i.src=u; });  // 预加载
+
+const SELLING_POINTS = [
+  {tag:'DUAL BUCKLES',   text:'看！胸前两颗快拆铜扣，"咔哒"一下就穿好，不用抬腿套头～'},
+  {tag:'4-POINT ADJUST', text:'四处铜质调节扣，松紧随心调，小狗长大也合身。'},
+  {tag:'NO PULL COMFORT',text:'加宽胸垫把拉力分散到胸口，不勒脖子，散步更开心。'},
+  {tag:'QUICK RELEASE',  text:'按下双扣秒脱，回家三秒钟解放小狗！'},
+];
+const SHOWCASE_LINES = [
+  {tag:'DUAL BUCKLES',    text:'胸前双快拆扣 — 挺胸给你看看！'},
+  {tag:'ADJUSTABLE',      text:'侧面调节扣，松紧 4 档可调。'},
+  {tag:'little tail fit', text:'贴合不紧绷，跑跳都自在。'},
+];
+
+/* ---- 元素 ---- */
+const pet = document.getElementById('pet');
+const img = document.getElementById('pet-img');
+const bubble = document.getElementById('bubble');
+const bubbleTag = document.getElementById('bubble-tag');
+const bubbleText = document.getElementById('bubble-text');
+const sparkle = document.getElementById('sparkle');
+
+/* ---- 状态 ---- */
+const SIZE = 150;
+let dir = -1;                    // -1 左, 1 右
+let state = 'idle';
+let walkPhase = 0;               // 步态帧计数
+let walkFrames = 0;
+let stateTimer = null, bubbleTimer = null, strideTimer = null;
+let busy = false;
+
+/* ---- 位置：常驻右下角，只在右下区域小范围散步 ---- */
+function homeX(){ return window.innerWidth - SIZE - 40; }
+function minX(){ return Math.max(window.innerWidth * 0.55, 12); }
+let x = homeX(), y = 30;
+
+function setState(s, dur){
+  clearTimeout(stateTimer);
+  clearInterval(strideTimer);
+  state = s;
+  pet.className = s;
+  if (dir < 0 && (s==='walk'||s==='idle')) pet.classList.add('flip');
+  if (s === 'walk'){
+    // 步态循环：150ms 换一帧，与位移速度匹配（1.5px/16ms ≈ 每步半拍）
+    setImg(dir<0 ? IMG.walkB : IMG.walkA);
+    img.className = dir<0 ? 'bobB' : 'bobA';
+    walkPhase = 0;
+    strideTimer = setInterval(()=>{
+      walkPhase ^= 1;
+      const a = dir<0 ? IMG.walkB : IMG.walkA;
+      const b = dir<0 ? IMG.walkA : IMG.walkB;
+      img.src = walkPhase ? a : b;
+      img.className = dir<0 ? 'bobB' : 'bobA';
+    }, 150);
+  } else {
+    img.className = '';
+  }
+  if (dur) stateTimer = setTimeout(()=>{ if(state===s) setState('idle'); }, dur);
+}
+function setImg(src){ img.src = src; }
+function showBubble(line, dur=2700){
+  clearTimeout(bubbleTimer);
+  bubbleTag.textContent = line.tag;
+  bubbleText.textContent = line.text;
+  bubble.classList.add('show');
+  bubbleTimer = setTimeout(()=>bubble.classList.remove('show'), dur);
+}
+function showSparkle(){
+  sparkle.style.left = (x + SIZE/2 - 6 + (Math.random()*36-18)) + 'px';
+  sparkle.style.top = (window.innerHeight - y - SIZE - 6) + 'px';
+  sparkle.classList.remove('show');
+  void sparkle.offsetWidth;
+  sparkle.classList.add('show');
+}
+function tick(){
+  const maxX = window.innerWidth - SIZE - 12;
+  if (state === 'walk'){
+    walkFrames++;
+    x += dir * 1.8;
+    if (x < minX() || x > maxX || walkFrames > 300){
+      dir *= -1; walkFrames = 0;
+      setState('idle');
+      setTimeout(()=>{ if(!busy && state==='idle') maybeShowcase(); }, 700);
+    }
+  }
+  pet.style.transform = `translate(${x}px, ${window.innerHeight - y - SIZE}px)`;
+  bubble.style.left = Math.min(Math.max(x + SIZE/2 - 100, 10), window.innerWidth - 250) + 'px';
+  bubble.style.top = (window.innerHeight - y - SIZE - bubble.offsetHeight - 14) + 'px';
+  sparkle.style.left = Math.max(10, Math.min(sparkle.offsetLeft, window.innerWidth - 24)) + 'px';
+}
+function maybeShowcase(){
+  if (busy) return;
+  busy = true;
+  setState('showcase');
+  showSparkle();
+  showBubble(SHOWCASE_LINES[Math.floor(Math.random()*SHOWCASE_LINES.length)], 3000);
+  setTimeout(()=>{ busy = false; setState('idle'); }, 3400);
+}
+function scheduleAuto(){
+  const r = Math.random();
+  const next = r < .55 ? 1800 : 4200;
+  setTimeout(()=>{
+    if (!busy && state === 'idle'){
+      if (r < .3) maybeShowcase();
+      else {
+        // 只在右下区域短途散步：一半概率直接掉头回"家"
+        if (Math.random() < .5) dir = (x > homeX() - 60) ? -1 : 1;
+        walkFrames = 0;
+        setState('walk', 8000);
+      }
+    }
+    scheduleAuto();
+  }, next);
+}
+pet.addEventListener('click', ()=>{
+  if (busy) return;
+  busy = true;
+  setState('click');
+  const p = SELLING_POINTS[Math.floor(Math.random()*SELLING_POINTS.length)];
+  showBubble(p, 3300);
+  setTimeout(()=>{ busy = false; setState('idle'); }, 3700);
+});
+
+setState('idle');
+setTimeout(()=>{ showBubble({tag:'HI!', text:'我是 little tail 的小柯基，身上穿的就是可调双扣胸背带～点我看看！'}, 5000); }, 800);
+setInterval(tick, 16);
+scheduleAuto();
+window.addEventListener('resize', ()=>{ x = Math.min(x, window.innerWidth - SIZE - 12); });
+</script>
+</body>
+</html>
